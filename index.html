@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Country Highlight</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="map"></div>
+      <form id="search-form" class="search" autocomplete="off">
+        <input
+          id="country-input"
+          name="country"
+          type="text"
+          placeholder="Type a country"
+          aria-label="Country name"
+        />
+        <button id="ok-button" type="submit">OK</button>
+      </form>
+      <p id="error" class="error" hidden></p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

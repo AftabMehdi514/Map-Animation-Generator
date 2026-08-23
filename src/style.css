@@ -1,0 +1,133 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1114;
+  --panel: rgba(12, 16, 18, 0.86);
+  --line: rgba(232, 213, 163, 0.28);
+  --gold: #e4c57a;
+  --text: #f3efe4;
+  --muted: #9aa3a0;
+  --danger: #e6b3a3;
+  --font: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  font-family: var(--font);
+  color: var(--text);
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+.search {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 8px 8px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.search input {
+  width: min(42vw, 280px);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: 500 15px/1.2 var(--font);
+  letter-spacing: 0.01em;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.search button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: var(--gold);
+  color: #1b160c;
+  font: 600 13px/1 var(--font);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.search button:hover {
+  filter: brightness(1.05);
+}
+
+.search button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.error {
+  position: absolute;
+  z-index: 2;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(40, 18, 14, 0.88);
+  color: var(--danger);
+  font: 500 13px/1.2 var(--font);
+}
+
+.error[hidden] {
+  display: none;
+}
+
+.country-callout {
+  position: relative;
+  display: inline-block;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+  background: #f6f3ea;
+  color: #161410;
+  font: 700 15px/1 "Segoe UI", "Helvetica Neue", sans-serif;
+  letter-spacing: 0.14em;
+  padding: 8px 12px 9px;
+  border-radius: 3px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.country-callout::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: #f6f3ea;
+  border-bottom: 0;
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 11px;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #d7c7a1;
+}
