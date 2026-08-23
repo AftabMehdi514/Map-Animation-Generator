@@ -10,6 +10,9 @@ const GIBS_ATTRIBUTION =
 export const COUNTRY_SOURCE = "selected-country";
 export const COUNTRY_FILL = "selected-country-fill";
 export const COUNTRY_LINE = "selected-country-line";
+export const CITY_SOURCE = "selected-city";
+export const CITY_DOT = "selected-city-dot";
+export const CITY_HALO = "selected-city-halo";
 
 export function createMap(container: HTMLElement): maplibregl.Map {
   return new maplibregl.Map({
@@ -25,6 +28,10 @@ export function createMap(container: HTMLElement): maplibregl.Map {
           attribution: GIBS_ATTRIBUTION,
         },
         [COUNTRY_SOURCE]: {
+          type: "geojson",
+          data: { type: "FeatureCollection", features: [] },
+        },
+        [CITY_SOURCE]: {
           type: "geojson",
           data: { type: "FeatureCollection", features: [] },
         },
@@ -57,6 +64,27 @@ export function createMap(container: HTMLElement): maplibregl.Map {
           paint: {
             "line-color": "#ead7a2",
             "line-width": 1.4,
+          },
+        },
+        {
+          id: CITY_HALO,
+          type: "circle",
+          source: CITY_SOURCE,
+          paint: {
+            "circle-radius": 11,
+            "circle-color": "#ead7a2",
+            "circle-opacity": 0.28,
+          },
+        },
+        {
+          id: CITY_DOT,
+          type: "circle",
+          source: CITY_SOURCE,
+          paint: {
+            "circle-radius": 5,
+            "circle-color": "#e4c57a",
+            "circle-stroke-width": 1.5,
+            "circle-stroke-color": "#f6f3ea",
           },
         },
       ],

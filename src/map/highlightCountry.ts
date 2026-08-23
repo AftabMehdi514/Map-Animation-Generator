@@ -1,43 +1,81 @@
 import maplibregl, { type GeoJSONSource } from "maplibre-gl";
-import type { CountryRecord } from "../data/resolveCountry";
+import type { Feature, Point } from "geojson";
+import type { PlaceRecord } from "../data/resolvePlace";
 import { cameraBounds, labelPoint } from "../data/geometry";
-import { COUNTRY_SOURCE } from "./createMap";
+import { CITY_SOURCE, COUNTRY_SOURCE } from "./createMap";
 
-export function highlightCountry(
+const KIND_LABEL: Record<PlaceRecord["kind"], string> = {
+  country: "",
+  province: "PROVINCE",
+  district: "DISTRICT",
+  city: "CITY",
+};
+
+function emptyCollection() {
+  return { type: "FeatureCollection" as const, features: [] };
+}
+
+function isPoint(feature: Feature): feature is Feature<Point> {
+  return feature.geometry?.type === "Point";
+}
+
+export function highlightPlace(
   map: maplibregl.Map,
   marker: maplibregl.Marker | null,
-  country: CountryRecord | null,
+  place: PlaceRecord | null,
 ): maplibregl.Marker | null {
-  const source = map.getSource(COUNTRY_SOURCE) as GeoJSONSource | undefined;
-  if (source) {
-    source.setData(
-      country
-        ? country.feature
-        : { type: "FeatureCollection", features: [] },
-    );
-  }
+  const area = map.getSource(COUNTRY_SOURCE) as GeoJSONSource | undefined;
+  const city = map.getSource(CITY_SOURCE) as GeoJSONSource | undefined;
 
   if (marker) {
     marker.remove();
     marker = null;
   }
 
-  if (!country) return null;
+  if (!place) {
+    area?.setData(emptyCollection());
+    city?.setData(emptyCollection());
+    return null;
+  }
 
-  const point = labelPoint(country.feature);
+  const pointFeature = isPoint(place.feature) ? place.feature : null;
+  area?.setData(pointFeature ? emptyCollection() : place.feature);
+  city?.setData(pointFeature ?? emptyCollection());
+
+  const lngLat = pointFeature
+    ? (pointFeature.geometry.coordinates as [number, number])
+    : labelPoint(place.feature);
+
   const el = document.createElement("div");
   el.className = "country-callout";
-  el.textContent = country.displayName.toUpperCase();
+  const title = document.createElement("div");
+  title.textContent = place.displayName.toUpperCase();
+  el.append(title);
+  const kind = KIND_LABEL[place.kind];
+  if (kind) {
+    const sub = document.createElement("div");
+    sub.className = "country-callout-kind";
+    sub.textContent = kind;
+    el.append(sub);
+  }
 
   marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
-    .setLngLat(point)
+    .setLngLat(lngLat)
     .addTo(map);
 
-  map.fitBounds(cameraBounds(country.feature), {
-    padding: { top: 96, bottom: 56, left: 48, right: 48 },
-    maxZoom: 6.5,
-    duration: 1100,
-  });
+  if (pointFeature) {
+    map.easeTo({
+      center: lngLat,
+      zoom: 6.2,
+      duration: 1100,
+    });
+  } else {
+    map.fitBounds(cameraBounds(place.feature), {
+      padding: { top: 96, bottom: 56, left: 48, right: 48 },
+      maxZoom: 6.5,
+      duration: 1100,
+    });
+  }
 
   return marker;
 }

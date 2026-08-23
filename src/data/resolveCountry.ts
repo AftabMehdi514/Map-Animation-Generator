@@ -107,7 +107,10 @@ export async function loadCountryIndex(): Promise<{
       if (iso3) return byIso.get(iso3) ?? null;
 
       // Gentle fallback: unique prefix / contains match on alias keys.
-      const prefix = [...aliases.entries()].filter(([name]) => name.startsWith(key) || key.startsWith(name));
+      const prefix = [...aliases.entries()].filter(([name]) => {
+        if (name.length < 4 || key.length < 4) return false;
+        return name.startsWith(key) || key.startsWith(name);
+      });
       const uniquePrefix = new Set(prefix.map(([, code]) => code));
       if (uniquePrefix.size === 1) {
         const only = uniquePrefix.values().next().value;

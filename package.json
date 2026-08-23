@@ -6,12 +6,15 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "data:download": "node scripts/download-places.mjs",
+    "data:build": "node --max-old-space-size=8192 scripts/build-places.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^5.7.3"
   },
   "devDependencies": {
+    "stream-json": "^3.5.0",
     "typescript": "^5.9.2",
     "vite": "^7.1.3"
   }

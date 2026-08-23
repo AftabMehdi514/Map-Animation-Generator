@@ -3,3 +3,5 @@ dist
 .cache
 _docx_extract
 *.local
+data/raw/
+data/ready/

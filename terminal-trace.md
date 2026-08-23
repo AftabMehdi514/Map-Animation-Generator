@@ -36,4 +36,15 @@ Its `node_modules` is ~59 MB (under the 200 MB share threshold) and has no `mapl
 #              node scripts/verify-browser.mjs
 #              PASS India / USA / United States / UK / Singapore / bad name
 #              screenshots in .cache/verify (gitignored)
+# 2026-08-24 — git init, commit cac66c5, push origin/main
+#              https://github.com/AftabMehdi514/Map-Animation-Generator.git
+# 2026-08-24 — npm run data:download
+#              provinces 39 MB, districts 525 MB, GADM zip 1.37 GB, cities 3 MB
+#              all under data/raw (gitignored)
+# 2026-08-24 — npm install --save-dev stream-json (district GeoJSON too big for JSON.parse)
+# 2026-08-24 — npm run data:build
+#              4596 provinces, 49349 districts, 34106 cities + GADM unzip
+#              ready files in data/ready (gitignored)
+# 2026-08-24 — npm run dev ; node scripts/verify-places-browser.mjs
+#              PASS India, California, Punjab, Lahore, London, bad name
 ```

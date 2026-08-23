@@ -1,7 +1,7 @@
 import type { Marker } from "maplibre-gl";
-import { loadCountryIndex, type CountryRecord } from "./data/resolveCountry";
+import { loadPlaceIndex, type PlaceRecord } from "./data/resolvePlace";
 import { createMap } from "./map/createMap";
-import { highlightCountry } from "./map/highlightCountry";
+import { highlightPlace } from "./map/highlightCountry";
 import "./style.css";
 
 const mapRoot = required("#map", HTMLDivElement);
@@ -21,7 +21,7 @@ function required<T extends Element>(
 
 const map = createMap(mapRoot);
 let marker: Marker | null = null;
-let resolveCountry: ((query: string) => CountryRecord | null) | null = null;
+let resolvePlace: ((query: string) => Promise<PlaceRecord | null>) | null = null;
 
 function showError(message: string | null): void {
   if (!message) {
@@ -37,9 +37,9 @@ submit.disabled = true;
 
 const ready = Promise.all([
   map.once("load"),
-  loadCountryIndex(),
+  loadPlaceIndex(),
 ]).then(([, index]) => {
-  resolveCountry = index.resolve;
+  resolvePlace = index.resolve;
   submit.disabled = false;
   input.focus();
 }).catch((err: unknown) => {
@@ -49,24 +49,24 @@ const ready = Promise.all([
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   await ready;
-  if (!resolveCountry) return;
+  if (!resolvePlace) return;
 
-  const query = input.value;
-  if (!normalizeEmpty(query)) {
-    showError("Enter a country name");
+  const query = input.value.trim();
+  if (!query) {
+    showError("Enter a country, province, district, or city");
     return;
   }
 
-  const country = resolveCountry(query);
-  if (!country) {
-    showError("Country not found");
-    return;
+  submit.disabled = true;
+  try {
+    const place = await resolvePlace(query);
+    if (!place) {
+      showError("Place not found");
+      return;
+    }
+    showError(null);
+    marker = highlightPlace(map, marker, place);
+  } finally {
+    submit.disabled = false;
   }
-
-  showError(null);
-  marker = highlightCountry(map, marker, country);
 });
-
-function normalizeEmpty(value: string): string {
-  return value.trim();
-}

@@ -47,7 +47,7 @@ body,
 }
 
 .search input {
-  width: min(42vw, 280px);
+  width: min(52vw, 360px);
   border: 0;
   outline: 0;
   background: transparent;
@@ -111,6 +111,13 @@ body,
   padding: 8px 12px 9px;
   border-radius: 3px;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.country-callout-kind {
+  margin-top: 3px;
+  font: 600 10px/1 var(--font);
+  letter-spacing: 0.16em;
+  color: #6f6758;
 }
 
 .country-callout::after {
